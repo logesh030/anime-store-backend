@@ -10,11 +10,20 @@ import anime_store.repository.UserRepository;
 import anime_store.security.JwtUtil;
 import anime_store.security.JwtUtil;
 
+<<<<<<< HEAD
+=======
+@CrossOrigin(origins="*")
+>>>>>>> 64c0ffbac3db41208ea56fe60c8af90c7848863e
 @RestController
 @RequestMapping("/auth")
 public class AuthController {
 
     @Autowired
+<<<<<<< HEAD
+=======
+    private JwtUtil jwtUtil;
+    @Autowired
+>>>>>>> 64c0ffbac3db41208ea56fe60c8af90c7848863e
     private UserRepository userRepository;
 
     private BCryptPasswordEncoder encoder =
@@ -51,9 +60,24 @@ public class AuthController {
     	
     	if(encoder.matches(request.getPassword(), user.getPassword()))
     	{
+<<<<<<< HEAD
     		JwtUtil jwtUtil = new JwtUtil();
     		return jwtUtil.generateToken(user.getUsername());
     	}
     	return "Invalid Password";
     }
+=======
+    		return jwtUtil.generateToken(user.getUsername());
+    		}
+    	return "Invalid Password";
+    }
+    
+    @GetMapping("/test")
+    public String test() {
+
+        System.out.println("userRepository = " + userRepository);
+
+        return "OK";
+    }
+>>>>>>> 64c0ffbac3db41208ea56fe60c8af90c7848863e
 }
